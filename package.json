@@ -1,0 +1,14 @@
+{
+  "name": "800plus",
+  "version": "1.0.0",
+  "description": "800+ — an offline-first PWA for studying frequent English vocabulary families (Persian UI).",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "icons": "node tools/build-icons.mjs",
+    "serve": "npx serve ."
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

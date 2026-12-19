@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>800+</title>
+  <meta name="description" content="800+ — 800 واژه پرکاربرد آزمون‌های ارشد و دکتری وزارت بهداشت">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="800+">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Reading progress -->
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="assets/icons/icon.svg" alt="" width="40" height="40">
+        <div class="brand-text">
+          <h1>800+</h1>
+          <span class="brand-sub">800 واژه پرکاربرد</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="جستجوی واژه یا خانواده..." autocomplete="off">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <button class="resume-btn" id="resumeBtn" title="رفتن به آخرین واژه مطالعه‌شده" disabled>
+          <span>🔖</span><span class="resume-label">ادامه مطالعه</span>
+        </button>
+        <button class="icon-btn" id="aboutBtn" title="درباره ما" aria-label="درباره ما">
+          <span>ℹ️</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="تغییر تم" aria-label="تغییر تم">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="family-counter">
+      خانواده <span id="currentIndex">۱</span> از <span id="totalCount">۰</span>
+    </div>
+
+    <!-- Quick jump slider -->
+    <div class="jump-bar">
+      <input type="range" id="jumpSlider" class="jump-slider" min="1" max="1" step="1" value="1" dir="rtl" aria-label="جابه‌جایی سریع بین خانواده‌ها">
+    </div>
+
+    <!-- The stage hosts the card and the page-flip overlays -->
+    <div class="page-stage" id="pageStage">
+      <section class="family-card" id="familyCard"><!-- filled by app.js --></section>
+    </div>
+
+    <!-- Channel promo -->
+    <aside class="promo">
+      <div class="promo-text">
+        <strong>آکادمی انفورماتیک پزشکی</strong>
+        برای اطلاع از بروزرسانی‌ها و خدمات تازه، به کانال ما سر بزنید!
+      </div>
+      <a class="tg-btn" href="https://t.me/BioMedical_Informatics_Academy" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        کانال تلگرام
+      </a>
+    </aside>
+
+    <!-- Floating prev/next -->
+    <button class="nav-btn nav-prev" id="prevBtn" title="خانواده قبلی (→)" aria-label="قبلی"><span>→</span></button>
+    <button class="nav-btn nav-next" id="nextBtn" title="خانواده بعدی (←)" aria-label="بعدی"><span>←</span></button>
+
+    <div class="dots-nav" id="dotsNav"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <button class="footer-btn" id="footerPrev">→ قبلی</button>
+    <button class="footer-btn" id="topBtn">↑ بالا</button>
+    <button class="footer-btn" id="footerNext">بعدی ←</button>
+  </footer>
+
+  <!-- About sheet -->
+  <div class="sheet-backdrop" id="aboutSheet" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="sheet-head">
+        <img src="assets/icons/icon.svg" alt="" width="56" height="56">
+        <div>
+          <h2 id="aboutTitle">800+</h2>
+          <small>درباره ما</small>
+        </div>
+        <button class="sheet-close" id="aboutClose" aria-label="بستن">✕</button>
+      </div>
+
+      <p>وب‌اپلیکیشن 800+ شامل ۸۰۰ خانواده واژگانی و بیش از ۱۴۰۰ واژه پرتکرار در آزمون‌های ارشد و دکترای وزارت بهداشت است.</p>
+      <p>بررسی سؤالات آزمون‌های ارشد و دکتری نشان می‌دهد که طراحان هر سال همه واژه‌ها را از نو انتخاب نمی‌کنند و بخش قابل توجهی از واژه‌ها در سال‌های مختلف دوباره دیده می‌شوند. ما این واژه‌ها را کنار هم جمع کردیم تا مرجعی کاربردی و متمرکز برای شما فراهم کنیم.</p>
+
+      <!-- Drop your image at assets/infographic.png. If the file is missing this block hides itself. -->
+      <figure class="about-infographic" id="infographicBox" hidden>
+        <img id="infographicImg" src="assets/infographic.png" alt="اینفوگرافیک 800+" loading="lazy">
+      </figure>
+
+      <p>این مجموعه مناسب داوطلبان آزمون‌های ارشد، دکتری و سایر علاقه‌مندان به زبان انگلیسی است.</p>
+
+      <button class="install-btn" id="installBtn" hidden>📲 نصب برنامه روی گوشی</button>
+
+      <p class="credit">کاری از آکادمی انفورماتیک پزشکی:</p>
+      <a class="tg-btn" href="https://t.me/BioMedical_Informatics_Academy" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        t.me/BioMedical_Informatics_Academy
+      </a>
+    </div>
+  </div>
+
+  <!-- Infographic lightbox -->
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
