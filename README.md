@@ -13,6 +13,9 @@ master's and PhD health-sciences entrance exams. The UI is right-to-left Persian
 - **Light / dark theme**, swipe and keyboard navigation, `prefers-reduced-motion` support.
 - **No build step, no framework, no runtime dependencies.** Plain HTML, CSS and JavaScript.
 
+<img width="1917" height="866" alt="sample first page" src="https://github.com/user-attachments/assets/579bf236-5909-4d63-9506-cde16e551e3d" />
+
+
 ## Project structure
 
 ```
