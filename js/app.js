@@ -435,7 +435,7 @@
     // Only clearly horizontal swipes count, so normal scrolling never flips pages.
     if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     // RTL: swipe left = next, swipe right = previous.
-    if (dx > 0) goNext(); else goPrev();
+    if (dx < 0) goNext(); else goPrev();
   }, { passive: true });
 
   // ===== PWA: install prompt + service worker =====
